@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Complaints | Campus Portal</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>Campus Complaint Management System</h1>
+    <p>Track Your Complaints</p>
+</header>
+
+<main class="container">
+
+    <section>
+        <h2 style="text-align: center;">My Complaints</h2>
+
+        <p style="text-align: center;">
+            View your submitted complaints and their latest status.
+        </p>
+    </section>
+
+    {% if complaints %}
+
+        {% for complaint in complaints %}
+
+            <section class="card">
+
+                <h2>{{ complaint['title'] }}</h2>
+
+                <p>
+                    <strong>Category:</strong>
+                    {{ complaint['category'] }}
+                </p>
+
+                <p>
+                    <strong>Description:</strong>
+                    {{ complaint['description'] }}
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+
+                    {% if complaint['status'] == 'Resolved' %}
+                        <span style="color: green; font-weight: bold;">
+                            {{ complaint['status'] }}
+                        </span>
+                    {% elif complaint['status'] == 'In Progress' %}
+                        <span style="color: #d97706; font-weight: bold;">
+                            {{ complaint['status'] }}
+                        </span>
+                    {% else %}
+                        <span style="color: #dc2626; font-weight: bold;">
+                            {{ complaint['status'] }}
+                        </span>
+                    {% endif %}
+                </p>
+
+                <p>
+                    <strong>Submitted On:</strong>
+                    {{ complaint['created_at'] }}
+                </p>
+
+            </section>
+
+        {% endfor %}
+
+    {% else %}
+
+        <section style="text-align: center;">
+            <h2>No Complaints Yet</h2>
+            <p>You have not submitted any complaints yet.</p>
+        </section>
+
+    {% endif %}
+
+    <section style="text-align: center;">
+        <a href="/submit-complaint">
+            <button type="button">Submit New Complaint</button>
+        </a>
+
+        <p style="margin-top: 20px;">
+            <a href="/student-login">Back to Login</a>
+        </p>
+
+        <p>
+            <a href="/logout">Logout</a>
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <p>Campus Complaint Management System</p>
+    <p>Your Campus, Your Voice!</p>
+</footer>
+
+</body>
+</html>

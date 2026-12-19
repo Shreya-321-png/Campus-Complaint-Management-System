@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Campus Complaint Management System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>Campus Complaint Management System</h1>
+    <p>Your Campus, Your Voice!</p>
+</header>
+
+<main class="container">
+
+    <section>
+        <h2>Welcome to Our Campus Portal</h2>
+
+        <p>
+            A smart and simple platform to report and track
+            campus maintenance complaints.
+        </p>
+
+        <p>
+            Report hostel, laboratory, classroom and
+            Wi-Fi problems easily.
+        </p>
+
+        <div class="login-options">
+
+            <div class="login-buttons">
+                <a href="{{ url_for('student_login') }}">
+                    <button type="button">Student Login</button>
+                </a>
+
+                <a href="{{ url_for('admin_login') }}">
+                    <button type="button">Admin Login</button>
+                </a>
+            </div>
+
+            <div class="qr-section">
+                <h3>Scan to Access Portal</h3>
+
+                <!-- Replace this with your existing QR image path -->
+            <img src="{{ url_for('static', filename='qr/complaint_qr.png') }}"
+     alt="Campus Complaint QR Code"
+     class="portal-qr">
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+        <h2>How Our Portal Works</h2>
+
+        <p>1. Login to your student account.</p>
+        <p>2. Submit your campus complaint.</p>
+        <p>3. Track your complaint status.</p>
+        <p>4. Receive updates from the administration.</p>
+    </section>
+
+</main>
+
+<footer>
+    <p>Campus Complaint Management System</p>
+    <p>Making Campus Better Together!</p>
+</footer>
+
+</body>
+</html>

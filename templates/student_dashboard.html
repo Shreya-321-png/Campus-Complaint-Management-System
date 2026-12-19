@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: linear-gradient(135deg, #dbeafe, #f1f5f9);
+            text-align: center;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            padding: 35px 20px;
+            border-radius: 0 0 25px 25px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .welcome {
+            color: #1e293b;
+            margin-bottom: 30px;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            width: 260px;
+            padding: 30px 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            font-size: 22px;
+            color: #1e293b;
+        }
+
+        .card p {
+            color: #64748b;
+            font-size: 14px;
+            min-height: 35px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            margin-top: 12px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .purple {
+            background: #7c3aed;
+        }
+
+        .green {
+            background: #059669;
+        }
+
+        .qr-image {
+            width: 170px;
+            height: 170px;
+            margin-top: 15px;
+        }
+
+        .logout {
+            display: inline-block;
+            margin-top: 35px;
+            padding: 12px 30px;
+            background: #ef4444;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding: 20px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>Student Dashboard</h1>
+        <p>Campus Complaint Management System</p>
+    </div>
+
+    <div class="container">
+
+        <div class="welcome">
+            <h2>Welcome, {{ student_name }}!</h2>
+            <p>Manage and track your campus complaints easily.</p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h2>Submit Complaint</h2>
+                <p>Report any campus-related issues.</p>
+                <a href="/submit-complaint" class="btn">
+                    Submit Now
+                </a>
+            </div>
+
+            <div class="card">
+                <h2>My Complaints</h2>
+                <p>View and track your submitted complaints.</p>
+                <a href="/my-complaints" class="btn purple">
+                    View Complaints
+                </a>
+            </div>
+
+        </div>
+
+        <a href="/logout" class="logout">Logout</a>
+
+    </div>
+
+    <footer>
+        Campus Complaint Management System
+    </footer>
+
+</body>
+</html>

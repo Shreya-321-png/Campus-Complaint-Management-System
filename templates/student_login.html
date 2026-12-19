@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Login | Campus Portal</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>Campus Complaint Management System</h1>
+    <p>Student Portal</p>
+</header>
+
+<main class="container">
+
+    <section style="max-width: 500px; margin: 50px auto; text-align: center;">
+
+        <h2>Student Login</h2>
+
+        <p>Welcome! Login to report and track your campus complaints.</p>
+
+        <form action="{{ url_for('student_login') }}" method="POST">
+
+            <label for="email">Email Address</label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter Your Email"
+                value="{{ request.form.get('email', '') }}"
+                required>
+
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter Your Password"
+                required>
+
+            <button type="submit" style="width: 100%;">
+                Login
+            </button>
+
+        </form>
+
+{% if error %}
+<div id="login-error" data-message="{{ error | e }}"></div>
+
+<script>
+    const errorElement = document.getElementById("login-error");
+
+    if (errorElement) {
+        alert(errorElement.dataset.message);
+    }
+</script>
+{% endif %}
+
+        <p>Don't have an account?
+            <a href="{{ url_for('register') }}">Register Here</a>
+        </p>
+
+        <p>
+            <a href="{{ url_for('home') }}">← Back to Home</a>
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>Campus Complaint Management System</p>
+    <p>Your Campus, Your Voice!</p>
+</footer>
+
+</body>
+</html>

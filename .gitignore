@@ -1,0 +1,12 @@
+
+venv/
+.venv/
+.venv_new/
+__pycache__/
+*.pyc
+*.db
+*.sqlite3
+.env
+static/qr/
+static/uploads/
+*.log

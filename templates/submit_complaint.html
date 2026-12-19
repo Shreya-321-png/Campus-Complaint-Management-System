@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Submit Complaint | Campus Portal</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>Campus Complaint Management System</h1>
+    <p>Student Complaint Portal</p>
+</header>
+
+<main class="container">
+
+    <section style="max-width: 650px; margin: 40px auto;">
+
+        <h2 style="text-align: center;">Submit a Complaint</h2>
+
+        <p style="text-align: center;">
+            Tell us about the issue on your campus. We are here to help!
+        </p>
+
+        {% if message %}
+        <p style="color: {{ message_color }}; font-weight: bold; text-align: center;">
+            {{ message }}
+        </p>
+        {% endif %}
+
+        <form action="/submit-complaint" method="POST">
+
+            <label for="category">Complaint Category</label>
+
+            <select id="category" name="category" required>
+                <option value="">Select Category</option>
+                <option value="Hostel">Hostel</option>
+                <option value="Laboratory">Laboratory</option>
+                <option value="Classroom">Classroom</option>
+                <option value="Wi-Fi">Wi-Fi</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="title">Complaint Title</label>
+
+            <input type="text"
+                   id="title"
+                   name="title"
+                   placeholder="Enter Complaint Title"
+                   required>
+
+            <label for="description">Complaint Description</label>
+
+            <textarea id="description"
+                      name="description"
+                      placeholder="Describe your complaint in detail..."
+                      required></textarea>
+
+            <button type="submit" style="width: 100%;">
+                Submit Complaint
+            </button>
+
+        </form>
+
+        <p style="text-align: center;">
+            <a href="/my-complaints">View My Complaints</a>
+        </p>
+
+        <p style="text-align: center;">
+            <a href="/logout">Logout</a>
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>Campus Complaint Management System</p>
+    <p>Your Campus, Your Voice!</p>
+</footer>
+
+</body>
+</html>
